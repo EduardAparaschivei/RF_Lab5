@@ -2,7 +2,13 @@ package ro.usv.rf.labs;
 
 import ro.usv.rf.classifiers.Classifier_KNN;
 import ro.usv.rf.learningsets.SupervisedLearningSet;
+import ro.usv.rf.utils.BestMatch;
 import ro.usv.rf.utils.FileUtils1;
+import ro.usv.rf.utils.KDTree;
+import ro.usv.rf.utils.PointEntry;
+
+import java.util.ArrayList;
+import java.util.List;
 
 public class Lab5 {
 
@@ -17,9 +23,9 @@ public class Lab5 {
 
 		FileUtils1.setinputFileValuesSeparator(); // by default is white spaces
 
-//		// Problem 1
+		// Problem 1
 //		System.out.println("\nTraining set 5 si and test set z1, ..., z5");
-//		SupervisedLearningSet setSuperv5 = new SupervisedLearningSet("testexam_strings.txt");
+		SupervisedLearningSet setSuperv5 = new SupervisedLearningSet("testexam_strings.txt");
 //
 //		// Problem 2
 //		// Preparing test set
@@ -40,17 +46,17 @@ public class Lab5 {
 
 
         //Problem 3
-		FileUtils1.setinputFileValuesSeparator(","); // by default is white spaces
-		SupervisedLearningSet countyLearningSet = new SupervisedLearningSet("county_data.txt");
-		//prints more than 13.000 lines
-		//System.out.println("Set 6 - test_data.csv + classNames[M+1]:\n" + countyLearningSet);
-		Classifier_KNN classif_kNN_Euclid = new Classifier_KNN(9); // Euclidian Distance
-		classif_kNN_Euclid.train(countyLearningSet);
-		int iclass = classif_kNN_Euclid.predict(new double[] { 25.89, 47.56 });
-		System.out.println("class index  ( dist. Euclidian)=" + iclass + " <"
-				+ countyLearningSet.getClassNames()[iclass] + ">");
+//		FileUtils1.setinputFileValuesSeparator(","); // by default is white spaces
+//		SupervisedLearningSet countyLearningSet = new SupervisedLearningSet("county_data.txt");
+//		//prints more than 13.000 lines
+//		//System.out.println("Set 6 - test_data.csv + classNames[M+1]:\n" + countyLearningSet);
+//		Classifier_KNN classif_kNN_Euclid = new Classifier_KNN(9); // Euclidian Distance
+//		classif_kNN_Euclid.train(countyLearningSet);
+//		int iclass = classif_kNN_Euclid.predict(new double[] { 25.89, 47.56 });
+//		System.out.println("class index  ( dist. Euclidian)=" + iclass + " <"
+//				+ countyLearningSet.getClassNames()[iclass] + ">");
 
-//		// Problem 4
+		// Problem 4
 //		for(int k=1; k<9; k+=2) {
 //			System.out.println("\n\n*************  k = "+ k + "  *************");
 //			// build classifier for k neighbors
@@ -61,6 +67,21 @@ public class Lab5 {
 //			kNNclassifier.evaluateAccuracy( true );   // test with other patterns
 //		}
 
+		//Problem 5
+		SupervisedLearningSet setV6 = new SupervisedLearningSet("testexam_strings.txt");
 
+		List<PointEntry> points = new ArrayList<>();
+		for(int i=0;i< setV6.getX().length;i++){
+			points.add(new PointEntry(setV6.getX()[i], setV6.getIClass()[i]));
+		}
+
+		KDTree tree = new KDTree(points);
+
+		double[] z = new double[]{3,3};
+		BestMatch best = tree.nearest(z);
+
+		System.out.println("Predicted class = "+best.getiClass());
+		System.out.println("Predicted class name = "+setV6.getClassNames()[best.getiClass()]);
+		System.out.println("Distance = "+best.getDistance());
 	}
 }

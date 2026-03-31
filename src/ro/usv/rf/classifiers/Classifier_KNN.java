@@ -18,9 +18,6 @@ public class Classifier_KNN extends AbstractClassifier {
 		this.k = k;
 	}
 
-
-
-
 	@Override
 	public void training() {
 		if(M==0)
@@ -62,14 +59,10 @@ public class Classifier_KNN extends AbstractClassifier {
 			}
 		}
 
-
 		return index; // :-) (to be replaced!)
 		
 	}
-		
-		
 
-	
     static public void classifyAndDisplayResult(AbstractClassifier classifier, String[] classNames, double[][] testSet) {
     	System.out.println("\nPatterns class:"+ Arrays.deepToString(testSet) + ":");
     	Arrays.stream(classifier.predict(testSet))
